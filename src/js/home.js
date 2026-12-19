@@ -477,6 +477,7 @@
             var i = -1;
             shown.forEach(function (r, j) { if (r.key === key) i = j; });
             section.classList.toggle('hidden', i < 0);
+            section.classList.toggle('first-shelf', i === 0);
             if (i >= 0) {
                 section.style.top = (SHELF_TOP + i * SHELF_STEP) + 'px';
                 section.querySelector('h2').textContent = shown[i].label;
@@ -486,13 +487,26 @@
         if (UI.isVisible('home')) UI.refresh();
     }
 
-    // Keeps the focused row on screen: the first two rows fit, each one below pages Home up.
+    /*
+     * Keeps the focused row on screen: the first two rows fit, each one below pages Home up.
+     *
+     * Showcase (like Apple TV): while the focus is on the first row or the top bar, that row sits
+     * low on the screen and the rows below are hidden, so the wallpaper shows. Moving down slides
+     * it back up and brings the other rows in. Only transform and opacity change (see style.css).
+     */
     function scrollToFocus(target) {
         var idx = 0;
         (state.shelves || []).forEach(function (key, i) {
             if (target && target.parentNode === $(SHELVES[key].row)) idx = i;
         });
-        var offset = Math.max(0, idx - 1) * SHELF_STEP;
+        var showcase = Prefs.get().showcase !== false && idx === 0;
+        $('home').classList.toggle('showcase', showcase);
+        // Two rows fit on screen; rows further down stay hidden rather than peeking under the hints.
+        var first = Math.max(0, idx - 1);
+        (state.shelves || []).forEach(function (key, i) {
+            $(SHELVES[key].section).classList.toggle('below', i >= first + 2);
+        });
+        var offset = first * SHELF_STEP;
         $('home-scroll').style.transform = offset ? 'translateY(' + (-offset) + 'px)' : '';
     }
 

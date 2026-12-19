@@ -664,13 +664,25 @@
 
     function homeRowEntries() {
         var rows = Prefs.get().rows;
-        return rows.map(function (r, i) {
+        var entries = rows.map(function (r, i) {
             return {
                 label: r.label,
                 value: (r.hidden ? 'Hidden' : 'Shown') + ' · ' + (i + 1) + ' of ' + rows.length,
                 run: function () { homeRowMenu(i); }
             };
         });
+        var p = Prefs.get();
+        entries.push({
+            label: 'Wallpaper showcase',
+            value: p.showcase !== false ? 'On · first row low until you move down' : 'Off',
+            run: function () {
+                p.showcase = p.showcase === false;
+                Prefs.save();
+                renderHomeRows();
+                UI.refresh();
+            }
+        });
+        return entries;
     }
 
     function homeRowMenu(i) {

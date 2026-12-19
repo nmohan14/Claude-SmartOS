@@ -20,8 +20,10 @@ for an older TV and extended with the features below.
 | Scores | Today's NFL, NBA, Premier League and La Liga games, with my teams first (49ers, Lakers, 76ers, Barcelona, Arsenal): live scores, upcoming games and recent results. Select a game for its own screen: score by quarter or half, goals, leaders, team stats, stadium and TV channel. |
 | Devices | PlayStation on HDMI 1, IPTV on HDMI 2. Back returns Home. |
 
-Moving down past the second row pages Home up so every row fits. Rows can be renamed, reordered
-and hidden in Settings.
+Home opens like Apple TV: the wallpaper on show, with only the clock, the weather and the Apps row
+low on the screen. Pressing down brings in the other rows; going back up to Apps shows the
+wallpaper again (Settings → Home rows → Wallpaper showcase turns this off). Moving down past the
+second row pages Home up so every row fits. Rows can be renamed, reordered and hidden in Settings.
 
 **Background:** 31 photos (space, Earth from orbit, landscapes) that change on a schedule (each time
 Home opens, every 30 s, 5 min, 15 min, hour, or daily), with bright photos by day (6 AM to 7 PM)
@@ -127,6 +129,24 @@ The 2018 Tizen 4.0 web engine is Chromium 56, older than the one the original pr
 button. They rewrite undocumented TV settings, were tested only on his 2022 TV, and are not used
 here.
 
+## Other TVs
+
+This version is built for Samsung TVs (Tizen). The interface is plain web code, but listing the
+installed apps, launching them and switching HDMI inputs use Samsung's TV APIs (`tizen.*`), so it
+does not run on other brands as it is.
+
+LG TVs (webOS) also run web apps, so a port is possible, with these differences:
+
+- Apps are packaged as an `.ipk` with an `appinfo.json`, and sideloaded with LG's Developer Mode
+  app (from the LG Content Store, with an LG developer account) plus the webOS CLI
+  (`ares-package`, `ares-install`) or webOS Dev Manager.
+- webOS has no API for listing installed apps, so All apps and the "not installed" check would
+  become a fixed list of app ids.
+- Other apps are launched through `luna://com.webos.applicationManager` (`launch` with an app id).
+  LG does not publish third-party app ids, so each app's id has to be found by hand.
+- The Developer Mode session runs out and must be renewed in the Developer Mode app; when it
+  expires, sideloaded apps are removed.
+
 ## Data, credits and licences
 
 - Original project: [arn0-tv](https://github.com/NelsonEU/arn0-tv) by NelsonEU, MIT (see `LICENSE`).
@@ -139,5 +159,7 @@ here.
 - Photos: NASA (public domain) and Unsplash (Unsplash License).
 - Fonts: Manrope, Inter, Outfit, DM Sans (OFL); Noto Sans for the icon text (OFL).
 
-This repository is private: it includes personal photo choices that are fine to use at home but are
-not mine to republish.
+Wallpapers are by NASA (public domain) and Unsplash photographers (Unsplash License), credited in
+`src/js/wallpapers.js`. Nine screen saver photos are NASA desktop wallpapers. The five named
+`wp…` in `src/img/city/` came from a wallpaper site and their original source is not recorded, so
+check their rights before reusing them, or replace them with your own.

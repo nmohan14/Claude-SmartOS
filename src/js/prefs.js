@@ -26,6 +26,7 @@
             sports: JSON.parse(JSON.stringify(cfg.sports || { enabled: false, leagues: [], teams: [] })),
             weather: null,              // { label, latitude, longitude, unit } once set in Settings; null = config.js
             rows: JSON.parse(JSON.stringify(cfg.rows || [])),
+            showcase: cfg.showcase !== false,   // first row low, wallpaper on show, until you move down
             screensaver: {
                 enabled: true,
                 delay: '5m',            // see Screensaver.DELAYS
@@ -79,6 +80,7 @@
                 if (saved.sports) merge(prefs.sports, saved.sports);
                 if (saved.weather && typeof saved.weather.latitude === 'number') prefs.weather = saved.weather;
                 if (Array.isArray(saved.rows)) prefs.rows = mergeRows(prefs.rows, saved.rows);
+                if (typeof saved.showcase === 'boolean') prefs.showcase = saved.showcase;
             } else {
                 var legacy = localStorage.getItem(LEGACY_WALLPAPER_KEY);
                 if (legacy) prefs.wallpaper.photo = legacy;

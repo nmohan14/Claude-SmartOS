@@ -1143,6 +1143,20 @@ html.preview, html.preview body {
 
 .shelf.hidden { display: none; }
 
+/* Showcase: the first row sits low and the rest fade out until the focus moves down. */
+#home .shelf {
+    transition: transform 0.35s ease-out, opacity 0.35s ease-out;
+}
+
+#home.showcase .shelf {
+    transform: translateY(340px);
+}
+
+#home.showcase .shelf:not(.first-shelf),
+#home .shelf.below {
+    opacity: 0;
+}
+
 /* The app's own icon from the TV, laid over the brand tile once it has loaded. */
 .tile.has-icon > *:not(.app-icon) { display: none; }
 

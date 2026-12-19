@@ -77,6 +77,10 @@ window.LAUNCHER_CONFIG = {
         ]
     },
 
+    // Like Apple TV: Home opens with the first row low and the wallpaper on show; moving down
+    // brings in the other rows. Settings → Home rows → Wallpaper showcase turns it off.
+    showcase: true,
+
     // Home rows, top to bottom. Names, order and visibility are editable in Settings → Home rows.
     rows: [
         { key: 'apps', label: 'Apps' },
